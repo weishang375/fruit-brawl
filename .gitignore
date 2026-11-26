@@ -1,0 +1,15 @@
+# OS / editor junk
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+*~
+
+# Local smoke-test / browser profiles generated during development
+_smoke*.html
+_preview*.html
+tools/prof*/
+tools/edgeprofile*/
+tools/crop-*.png
+tools/shot-*.png
+tools/dom.html
