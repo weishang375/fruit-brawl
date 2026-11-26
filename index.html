@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水果大乱斗 · Fruit Brawl</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- 标题：优先用 AI 生成的横幅，加载失败时回退到 CSS 文字 -->
+    <header class="topbar">
+      <img id="logoArt" class="logo-art is-hidden" alt="水果大乱斗">
+      <h1 id="logoText" class="logo-text">水果大乱斗<span>FRUIT BRAWL</span></h1>
+      <p class="subtitle">三个水果 · 一把小刀 · 一块案板 · 2 位玩家 + 1 个 AI 大乱斗</p>
+    </header>
+
+    <!-- 三个角色的血条（由 js/game.js 生成） -->
+    <section id="hud" class="hud" aria-label="角色血量"></section>
+
+    <!-- 操控设置：默认 2 真人 + 1 AI，方案与角色分配都在这里切换 -->
+    <section class="setup">
+      <div class="setup-row">
+        <span class="setup-label">操控方案</span>
+        <div id="presetGroup" class="chip-group"></div>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">角色分配</span>
+        <div id="roleGroup" class="chip-group"></div>
+        <span class="setup-hint">点角色循环切换 P1 → P2 → P3 → AI（席位自动交换）</span>
+      </div>
+      <p id="keymap" class="keymap"></p>
+    </section>
+
+    <!-- 游戏画布 + 胜负/提示浮层 -->
+    <section class="stage">
+      <canvas id="game" width="960" height="560" aria-label="水果大乱斗战斗画布"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div id="overlayIcon" class="overlay-icon">🔪</div>
+          <h2 id="overlayTitle">案板已就位</h2>
+          <p id="overlayDesc">选好操控方案，点击「开始游戏」上场</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 控制区 -->
+    <section class="controls">
+      <button id="btnStart" class="btn btn-start" type="button">
+        <img class="btn-art" alt=""><span class="btn-label">开始游戏</span>
+      </button>
+      <button id="btnRestart" class="btn btn-restart" type="button">
+        <img class="btn-art" alt=""><span class="btn-label">重新开始</span>
+      </button>
+      <p id="status" class="status">准备中…</p>
+    </section>
+
+    <footer class="foot">
+      <span>纯前端 HTML + CSS + JS · 无框架 · 无后端 · 双击即可运行</span>
+      <span>换素材改 <code>ASSETS</code> · 改键位/方案改 <code>CONTROL</code>（都在 <code>js/config.js</code>）</span>
+    </footer>
+  </div>
+
+  <!-- 经典脚本按依赖顺序加载；不用 ES Module，保证 file:// 直接打开可运行 -->
+  <script src="js/config.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
